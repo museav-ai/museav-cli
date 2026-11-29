@@ -10,8 +10,7 @@ This CLI is designed to be used directly by coding agents (Claude Code, Codex, e
 > 两条红线：① 不内置模型运行时 —— 要本地大模型推理就委托外部工具
 > （`reverse --local` → `vlm`/mlx-vlm-kit）；② 不寄生第三方工具 ——
 > 跟 MUSE AV 中台无关的能力不进这个 CLI。
-> 本地图像那套（抠图/超分/去水印/压缩）是例外且**应当留下**：它不重复任何其它仓库，
-> cs-mcp（原名 museav-mcp，2026-10-13 正名）正是把本 CLI 当能力层在用。
+> 本地图像那套（抠图/超分/去水印/压缩）是例外且**应当留下**：它提供独立的本地图像处理能力。
 >
 > **红线 ② 的例外（2026-09-28 owner 定）**：`skillhub` 回来了。
 > 它确实不走在中台 API 上，但它是**出站分发**通道——让本地写好的 Agent Skill

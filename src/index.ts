@@ -305,7 +305,7 @@ const RETIRED_HINT = (cmd: string) => (
   `    --assets ./图片目录 --caps 文案.txt \\\n` +
   `    --title "标题" --bgm 儿童轻快 --out 成片.mp4\n\n` +
   `装： cd <reel-kit 检出目录> && pnpm install && npm link   （需 ffmpeg + Chrome）\n` +
-  `找： cs repo reel-kit\n` +
+  `找： https://github.com/museav-ai/muse-tv\n` +
   `看版式： reel templates    看配乐： reel bgm\n\n` +
   `为什么换：reel-kit 的版式走 HTML/CSS（文字能换行、能做阴影渐变），\n` +
   `还支持配音且镜头时长由念白决定，本地 TTS 零成本。同一件事没必要两套实现。`

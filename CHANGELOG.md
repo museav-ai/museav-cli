@@ -601,7 +601,7 @@ reel make --template sticker-promo \
 ```
 
 装：`cd <reel-kit 检出> && pnpm install && npm link`（需 ffmpeg + Chrome）。
-找不到检出位置就 `cs repo reel-kit`。
+项目现位于 https://github.com/museav-ai/muse-tv 。
 
 **命令留了存根**而不是直接删：已发布过 2.9~2.10，脚本里可能写着 `museav slideshow`，
 直接删只会得到一句 `unknown command`。现在跑它会打印迁移说明并以退出码 1 结束，
@@ -621,7 +621,7 @@ reel make --template sticker-promo \
 **reel-kit 管成品合成**：套版式、配文案、配乐、配音、烧字幕。
 
 reel-kit 那边早就明写了这条边界（「本工具不做抠图 —— 那是 museav remove-bg 的职责，
-在这里重做一遍只会变成第二套实现」），是这边越了界。教训：动手前先 `cs repo <关键词>` 搜一遍。
+在这里重做一遍只会变成第二套实现」），是这边越了界。教训：动手前先查已有项目。
 
 ## 2.10.2 (2026-08-28)
 
@@ -1362,7 +1362,7 @@ reel make --template sticker-promo \
 ```
 
 装：`cd <reel-kit 检出> && pnpm install && npm link`（需 ffmpeg + Chrome）。
-找不到检出位置就 `cs repo reel-kit`。
+项目现位于 https://github.com/museav-ai/muse-tv 。
 
 **命令留了存根**而不是直接删：已发布过 2.9~2.10，脚本里可能写着 `museav slideshow`，
 直接删只会得到一句 `unknown command`。现在跑它会打印迁移说明并以退出码 1 结束，
@@ -1382,7 +1382,7 @@ reel make --template sticker-promo \
 **reel-kit 管成品合成**：套版式、配文案、配乐、配音、烧字幕。
 
 reel-kit 那边早就明写了这条边界（「本工具不做抠图 —— 那是 museav remove-bg 的职责，
-在这里重做一遍只会变成第二套实现」），是这边越了界。教训：动手前先 `cs repo <关键词>` 搜一遍。
+在这里重做一遍只会变成第二套实现」），是这边越了界。教训：动手前先查已有项目。
 
 ## 2.10.2 (2026-08-28)
 
