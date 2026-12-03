@@ -1,21 +1,20 @@
-[中文](./README.md) | English
+<h1 align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/mark-v3.svg" width="40" height="40" align="absmiddle" alt=""> museav · image generation from your terminal</h1>
 
-<h1 align="center">
-  <img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/mark-v3.svg" width="96" alt="MUSE AV"><br>
-  museav · image generation from your terminal
-</h1>
+<p align="center"><a href="./README.md">简体中文</a> / <strong>English</strong></p>
 
-<p align="center"><strong>One command to generate. Models, keys, routing and billing are not your problem.</strong></p>
+<p align="center">One command to generate. Models, keys, routing and billing are not your problem.</p>
 
 <p align="center">
-  <a href="https://www.museav.top"><img src="https://img.shields.io/badge/MUSE%20AV-museav.top-ff6b35?style=for-the-badge" alt="MUSE AV"></a>
-  <a href="https://www.npmjs.com/package/museav-cli"><img src="https://img.shields.io/npm/v/museav-cli?style=for-the-badge&color=%23cb3837" alt="npm version"></a>
-  <a href="https://docs.museav.top/cli/"><img src="https://img.shields.io/badge/docs-docs.museav.top-4c9a6b?style=for-the-badge" alt="Docs"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="License"></a>
-  <a href="./package.json"><img src="https://img.shields.io/badge/node-%E2%89%A520.19-339933?style=for-the-badge" alt="Node"></a>
+  <a href="https://www.npmjs.com/package/museav-cli"><img alt="npm version" src="https://img.shields.io/npm/v/museav-cli?style=flat&color=%23cb3837"></a>
+  <a href="https://github.com/museav-ai/museav-cli/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI status on main" src="https://img.shields.io/github/actions/workflow/status/museav-ai/museav-cli/ci.yml?branch=main&style=flat&label=CI"></a>
+  <a href="./LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue?style=flat"></a>
 </p>
 
----
+<p align="center">
+  <strong><a href="https://www.npmjs.com/package/museav-cli">Install from npm</a></strong> · <a href="#-quickstart">Quick start</a> · <a href="https://docs.museav.top/cli/">Docs</a> · <a href="./LICENSE">MIT</a>
+</p>
+
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/terminal.webp" width="720" alt="Terminal, real output: museav gen generating an image, museav skills listing skills, museav reverse recovering a prompt"></p>
 
 ## What it produces
 
@@ -24,8 +23,6 @@ Generated with one `museav gen` command — **no English prompt written by hand*
 <a href="https://www.museav.top/discover"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/gallery.webp" alt="Discover gallery: work made with museav gen"></a>
 
 <p align="center"><sub>All of these live in the <a href="https://www.museav.top/discover">Discover gallery</a>. Open any of them to see the template and prompt behind it — whatever you like, the CLI can call too.</sub></p>
-
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/terminal.webp" alt="Terminal: real output">
 
 ## Why this instead of something else
 

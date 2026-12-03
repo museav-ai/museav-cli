@@ -1,21 +1,20 @@
-[English](./README.en.md) | 中文
+<h1 align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/mark-v3.svg" width="40" height="40" align="absmiddle" alt=""> museav · 命令行出图中台</h1>
 
-<h1 align="center">
-  <img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/mark-v3.svg" width="96" alt="MUSE AV"><br>
-  museav · 命令行出图中台
-</h1>
+<p align="center"><strong>简体中文</strong> / <a href="./README.en.md">English</a></p>
 
-<p align="center"><strong>一行命令出图，模型、密钥、路由、记账全不用你管</strong></p>
+<p align="center">一行命令出图，模型、密钥、路由、记账全不用你管</p>
 
 <p align="center">
-  <a href="https://www.museav.top"><img src="https://img.shields.io/badge/MUSE%20AV-museav.top-ff6b35?style=for-the-badge" alt="MUSE AV"></a>
-  <a href="https://www.npmjs.com/package/museav-cli"><img src="https://img.shields.io/npm/v/museav-cli?style=for-the-badge&color=%23cb3837" alt="npm version"></a>
-  <a href="https://docs.museav.top/cli/"><img src="https://img.shields.io/badge/docs-%E4%B8%AD%E6%96%87%E6%89%8B%E5%86%8C-4c9a6b?style=for-the-badge" alt="文档"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="License"></a>
-  <a href="./package.json"><img src="https://img.shields.io/badge/node-%E2%89%A520.19-339933?style=for-the-badge" alt="Node"></a>
+  <a href="https://www.npmjs.com/package/museav-cli"><img alt="npm 版本" src="https://img.shields.io/npm/v/museav-cli?style=flat&color=%23cb3837"></a>
+  <a href="https://github.com/museav-ai/museav-cli/actions/workflows/ci.yml?query=branch%3Amain"><img alt="main 分支 CI 状态" src="https://img.shields.io/github/actions/workflow/status/museav-ai/museav-cli/ci.yml?branch=main&style=flat&label=CI"></a>
+  <a href="./LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-blue?style=flat"></a>
 </p>
 
----
+<p align="center">
+  <strong><a href="https://www.npmjs.com/package/museav-cli">npm 安装</a></strong> · <a href="#-30-秒上手">快速上手</a> · <a href="https://docs.museav.top/cli/">文档</a> · <a href="./LICENSE">MIT</a>
+</p>
+
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/terminal.webp" width="720" alt="终端实拍：museav gen 出图、museav skills 列技能、museav reverse 反推提示词"></p>
 
 ## 它出的图长这样
 
@@ -24,8 +23,6 @@
 <a href="https://www.museav.top/discover"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/gallery.webp" alt="灵感广场：museav gen 出的作品"></a>
 
 <p align="center"><sub>上面这些都在 <a href="https://www.museav.top/discover">灵感广场</a> 里，点开能看到它用的模板和提示词 —— 挑中哪个，命令行也能直接调。</sub></p>
-
-<img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/terminal.webp" alt="终端实拍：museav gen 出图">
 
 ## 为什么用它，而不是别的
 
