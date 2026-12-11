@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.18.0 (2026-12-11)
+
+### `museav login --email`：邮箱验证码登录，不用开浏览器
+
+以前登录只能走设备授权：终端给个码，再去浏览器里点批准。没有浏览器的机器、或者想让 Agent 在本机替你把登录办完，就卡在这一步。
+
+现在可以直接用邮箱验证码：
+
+```bash
+museav login --email you@example.com                # 发验证码，终端里直接输入
+museav login --email you@example.com --code 123456  # 已经拿到码，一步登录
+```
+
+主邮箱、辅助邮箱都能登录同一个账户。拿到的 token 和设备授权的一样，存在 `~/.museav.json`，本机复用 MUSE AV 登录的应用随之可用。不带 `--email` 时行为不变。
+
 ## 3.17.0 (2026-11-24)
 
 ### 有了 `museav speak`：文字转语音，音频直接落到本地

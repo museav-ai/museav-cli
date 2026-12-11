@@ -41,6 +41,7 @@
 ```bash
 npm install -g museav-cli
 museav login                                          # 浏览器点一下批准
+# 没浏览器 / 让 Agent 代办：museav login --email 你的邮箱，再填收到的验证码
 museav gen --skill ecom-main --input "米白色针织衫"    # stdout 出一张图的 URL
 ```
 
