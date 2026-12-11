@@ -1,4 +1,4 @@
-<h1 align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/mark-v3.svg" width="40" height="40" align="absmiddle" alt=""> museav · image generation from your terminal</h1>
+<h1 align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/museav-cli/mark-v3.svg" width="40" height="40" align="absmiddle" alt=""> museav · image generation from your terminal</h1>
 
 <p align="center"><a href="./README.md">简体中文</a> / <strong>English</strong></p>
 
@@ -14,13 +14,13 @@
   <strong><a href="https://www.npmjs.com/package/museav-cli">Install from npm</a></strong> · <a href="#-quickstart">Quick start</a> · <a href="https://docs.museav.top/cli/">Docs</a> · <a href="./LICENSE">MIT</a>
 </p>
 
-<p align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/terminal.webp" width="720" alt="Terminal, real output: museav gen generating an image, museav skills listing skills, museav reverse recovering a prompt"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/museav-cli/terminal.webp" width="720" alt="Terminal, real output: museav gen generating an image, museav skills listing skills, museav reverse recovering a prompt"></p>
 
 ## What it produces
 
 Generated with one `museav gen` command — **no English prompt written by hand**:
 
-<a href="https://www.museav.top/discover"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/gallery.webp" alt="Discover gallery: work made with museav gen"></a>
+<a href="https://www.museav.top/discover"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/museav-cli/gallery.webp" alt="Discover gallery: work made with museav gen"></a>
 
 <p align="center"><sub>All of these live in the <a href="https://www.museav.top/discover">Discover gallery</a>. Open any of them to see the template and prompt behind it — whatever you like, the CLI can call too.</sub></p>
 
@@ -89,7 +89,7 @@ Skills marked "needs a reference image" require `--ref`; local files are uploade
 | Wire generation, video and SkillHub into one service | [MCP](https://docs.museav.top/cli/mcp) |
 | HTTP API, backend integration | [API overview](https://docs.museav.top/api/) |
 
-<a href="https://docs.museav.top/cli/"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/docs.webp" alt="Documentation site"></a>
+<a href="https://docs.museav.top/cli/"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/museav-cli/docs.webp" alt="Documentation site"></a>
 
 ## 🧭 Where not to use it
 

@@ -1,4 +1,4 @@
-<h1 align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/mark-v3.svg" width="40" height="40" align="absmiddle" alt=""> museav · 命令行出图中台</h1>
+<h1 align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/museav-cli/mark-v3.svg" width="40" height="40" align="absmiddle" alt=""> museav · 命令行出图中台</h1>
 
 <p align="center"><strong>简体中文</strong> / <a href="./README.en.md">English</a></p>
 
@@ -14,13 +14,13 @@
   <strong><a href="https://www.npmjs.com/package/museav-cli">npm 安装</a></strong> · <a href="#-30-秒上手">快速上手</a> · <a href="https://docs.museav.top/cli/">文档</a> · <a href="./LICENSE">MIT</a>
 </p>
 
-<p align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/terminal.webp" width="720" alt="终端实拍：museav gen 出图、museav skills 列技能、museav reverse 反推提示词"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/museav-cli/terminal.webp" width="720" alt="终端实拍：museav gen 出图、museav skills 列技能、museav reverse 反推提示词"></p>
 
 ## 它出的图长这样
 
 这是用 `museav gen` 一行命令出的，**没有写英文提示词**：
 
-<a href="https://www.museav.top/discover"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/gallery.webp" alt="灵感广场：museav gen 出的作品"></a>
+<a href="https://www.museav.top/discover"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/museav-cli/gallery.webp" alt="灵感广场：museav gen 出的作品"></a>
 
 <p align="center"><sub>上面这些都在 <a href="https://www.museav.top/discover">灵感广场</a> 里，点开能看到它用的模板和提示词 —— 挑中哪个，命令行也能直接调。</sub></p>
 
@@ -89,7 +89,7 @@ museav gen --skill product-on-model --input "米白色针织衫" --ref ./模特�
 | 把出图、成片、SkillHub 串成一套 | [MCP](https://docs.museav.top/cli/mcp) |
 | HTTP 接口、给产品做后端集成 | [API 概览](https://docs.museav.top/api/) |
 
-<a href="https://docs.museav.top/cli/"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/museav-cli/docs.webp" alt="文档站"></a>
+<a href="https://docs.museav.top/cli/"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/museav-cli/docs.webp" alt="文档站"></a>
 
 ## 🧭 别用错地方
 
