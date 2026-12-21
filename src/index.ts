@@ -514,7 +514,8 @@ videoTemplatesCmd
     '新建视频模板——归属由账号身份自动决定：租户 apiKey 建的自动归该租户，平台管理员建的是平台共享模板，个人账号不能建',
   )
   .requiredOption('--name <zh_name>', '模板中文名')
-  .requiredOption('--prompt <template>', '提示词模板，占位符用 {key} 形式，如 "{product} 在 {scene} 中展示"')
+  .option('--config <file>', 'JSON 文件，内容为完整 generation_configs 数组，与 --prompt、--duration、--ratio 互斥')
+  .option('--prompt <template>', '提示词模板，占位符用 {key} 形式，如 "{product} 在 {scene} 中展示"')
   .option('--slug <slug>', '对外调用标识（全局唯一，视频模板硬必填）；不传自动生成 vt- 前缀短标识')
   .option('--category <name>', '分类，默认「其他」')
   .option('--description <text>', '模板说明')

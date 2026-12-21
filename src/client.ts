@@ -205,6 +205,7 @@ export interface TemplateOption {
     /** 旧存法：fields 曾在 params_json 里，老模板还这么存，读时两种都要兜 */
     params_json?: { fields?: Array<{ key: string; label: string; placeholder?: string }> }
     duration?: number
+    ratio?: string
     aspect_ratio?: string
     is_default?: boolean
   }>
@@ -249,8 +250,11 @@ export interface CreateVideoTemplateInput {
   sample_video_url?: string | null
   sample_cover_image?: string | null
   generation_configs: Array<{
+    [key: string]: unknown
+    fields?: Array<{ key: string; label?: string }>
     model?: string
     duration?: number
+    ratio?: string
     aspect_ratio?: string
     prompt_template?: string
     is_default?: boolean
