@@ -224,6 +224,12 @@ export async function gen(client: StudioClient, opts: {
   }
 
   // 项目归档：--project 解析成 workspace_id（名字/ id 都行），租户身份时中台会忽略
+  if (opts.template && !opts.video) {
+    const articles = await client.templates('article')
+    if (articles.some(t => (t.id === opts.template || t.slug === opts.template) && t.template_type !== 'image')) {
+      throw new Error('文字模板请用 museav article --template，不能用于出图')
+    }
+  }
   const workspaceId = opts.project ? (await resolveWorkspace(client, opts.project)).id : undefined
 
   // ── 批量模式：走 /api/generate-batch，中台逐项消化，本端不 pacing ──

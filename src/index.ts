@@ -26,6 +26,7 @@ import { models } from './commands/models.js'
 import { skills } from './commands/skills.js'
 import { skillhubTags, skillhubPublish, skillhubPassthrough } from './commands/skillhub.js'
 import { templates, createTemplate, deleteTemplate, shareTemplate } from './commands/templates.js'
+import { article } from './commands/article.js'
 import { videoTemplates, createVideoTemplate } from './commands/video-templates.js'
 import { balance } from './commands/balance.js'
 import { jobs } from './commands/jobs.js'
@@ -482,6 +483,14 @@ skillhubCmd
   .command('logout')
   .description('退出 SkillHub 登录（清除本地凭证）')
   .action(asyncRun(() => skillhubPassthrough('logout')))
+
+program
+  .command('article')
+  .description('根据文字模板生成文案，输出 JSON（title、body、hashtags）')
+  .requiredOption('--template <id-or-slug>', '文字模板 ID 或短名')
+  .option('--fields <json>', '表单模板字段对象')
+  .option('--input <text>', '一句话描述')
+  .action(withClient(article))
 
 const templatesCmd = program
   .command('templates')

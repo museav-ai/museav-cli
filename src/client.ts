@@ -176,6 +176,7 @@ export interface DomainAsset {
 
 /** 图片/文字模板清单项（GET /api/templates，template_type=image|article） */
 export interface TemplateOption {
+  slug?: string | null
   id: string
   category: string
   zh_name: string
@@ -494,6 +495,10 @@ export class StudioClient {
     const qs = params.toString() ? `?${params}` : ''
     const r = await this.request(`templates${qs}`)
     return Array.isArray(r) ? r : []
+  }
+
+  async article(template_slug: string, input: string | object): Promise<{ title: string; body: string; hashtags: string[] }> {
+    return this.request('article', { method: 'POST', body: JSON.stringify({ template_slug, input }) })
   }
 
   /** 视频模板清单（POST /api/videos 用 template_id）。结构同图片模板的 generation_configs 形态 */
