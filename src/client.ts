@@ -404,16 +404,22 @@ export interface ModelOption {
 }
 
 export interface Balance {
-  /** 余额（¥）。中台 2026-08-21 起发这个字段名 */
-  balance_cny?: number
-  /**
-   * 同一个数的旧字段名，中台仍在双发。字段名带 usd 纯属历史遗留，值一直是人民币——
-   * 中台侧不存在汇率换算。老版本 CLI 只认这个名字，所以中台不会立刻停发。
-   */
-  balance_usd?: number
-  /** 租户加价率（0.2 = 加价 20%） */
-  markup_pct: number
+  credits: number | null
+  identity: 'tenant' | 'account'
+  unmetered: boolean
   checked_at: string
+  platform_quota?: unknown
+}
+
+export interface CreditLog {
+  id: number | string
+  delta: number
+  balance: number
+  source: string
+  label: string
+  description: string | null
+  ref_id: string | null
+  created_at: string
 }
 
 export interface MeInfo {
@@ -1114,9 +1120,21 @@ export class StudioClient {
     return this.request(`available-models${mediaType === 'video' ? '?media_type=video' : ''}`)
   }
 
-  /** 查上游余额 */
+  /** 查询当前账户或租户可用积分。 */
   async balance(): Promise<Balance> {
     return this.request('balance')
+  }
+
+  async creditLogs({ limit = 30, before }: { limit?: number; before?: string } = {}): Promise<CreditLog[]> {
+    if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error('--limit 须为 1 到 100 的整数')
+    const query = new URLSearchParams({ limit: String(limit) })
+    if (before !== undefined) {
+      if (!/^[1-9]\d*$/.test(before) || BigInt(before) > 9223372036854775807n) throw new Error('--before 须为上一页最后一条记录的正整数 ID')
+      query.set('before', before)
+    }
+    const rows = await this.request(`credit-logs?${query}`)
+    if (!Array.isArray(rows)) throw new Error('积分流水响应格式错误')
+    return rows
   }
 
   /** 提交反馈（bug / 需求）。服务端按凭证归人：账户 Key 归账户，网页 JWT 归本人。 */

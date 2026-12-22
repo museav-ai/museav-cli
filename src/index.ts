@@ -28,7 +28,7 @@ import { skillhubTags, skillhubPublish, skillhubPassthrough } from './commands/s
 import { templates, createTemplate, deleteTemplate, shareTemplate } from './commands/templates.js'
 import { article } from './commands/article.js'
 import { videoTemplates, createVideoTemplate } from './commands/video-templates.js'
-import { balance } from './commands/balance.js'
+import { balance, creditLogs } from './commands/balance.js'
 import { jobs } from './commands/jobs.js'
 import { whoami } from './commands/whoami.js'
 import { feedback } from './commands/feedback.js'
@@ -618,8 +618,15 @@ program
 
 program
   .command('balance')
-  .description('查上游余额')
-  .action(withClient((client: StudioClient) => balance(client)))
+  .description('查询当前账户或租户的可用积分')
+  .action(withClient(balance))
+
+program
+  .command('credit-logs')
+  .description('查询登录账户的积分流水，输出 JSON 数组')
+  .option('--limit <n>', '每页 1 到 100 条', '30')
+  .option('--before <id>', '上一页最后一条记录的 ID')
+  .action(withClient(creditLogs))
 
 program
   .command('jobs')
