@@ -6,7 +6,7 @@ import { gen } from '../dist/commands/gen.js'
 
 const client = new StudioClient({ baseUrl: 'https://mock.invalid', apiKey: 'test' })
 const rows = [{ id: 'id1', slug: 'intro', template_type: 'article' }]
-const result = { title: '标题', body: '正文', hashtags: ['测试'] }
+const result = { title: '标题', body: '正文', hashtags: '#测试', raw: '## 标题\n标题\n## 正文\n正文\n## 话题\n#测试' }
 
 for (const [template, options, input] of [
   ['id1', { fields: '{"name":"测试"}' }, { name: '测试' }],
@@ -31,6 +31,14 @@ test('拒绝无效文案输入，不调用中台', async () => {
     await assert.rejects(article({}, { template: 'id1', ...opts }), /--input|--fields/)
   }
 })
-test('误用文案模板不会出图', async () => {
-  await assert.rejects(gen({ templates: async () => rows }, { template: 'id1' }), /museav article/)
-})
+for (const template of ['id1', 'intro']) {
+  test('误用文字模板 ' + template + ' 在上传和出图前提示文案接口', async () => {
+    const client = {
+      templates: async type => { assert.equal(type, 'article'); return rows },
+      uploadRef: () => assert.fail('不应上传'),
+      generateAndWait: () => assert.fail('不应出图'),
+    }
+    await assert.rejects(gen(client, { template, fields: '{}', ref: ['sample.png'] }),
+      /本地拦截.*400.*museav article.*\/api\/article/)
+  })
+}

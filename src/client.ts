@@ -507,7 +507,7 @@ export class StudioClient {
     return Array.isArray(r) ? r : []
   }
 
-  async article(template_slug: string, input: string | object): Promise<{ title: string; body: string; hashtags: string[] }> {
+  async article(template_slug: string, input: string | object): Promise<{ title: string; body: string; hashtags: string; raw: string }> {
     return this.request('article', { method: 'POST', body: JSON.stringify({ template_slug, input }) })
   }
 

@@ -194,6 +194,13 @@ export async function gen(client: StudioClient, opts: {
     }
   }
 
+  if (opts.template && !opts.video) {
+    const articles = await client.templates('article')
+    if (articles.some(t => (t.id === opts.template || t.slug === opts.template) && t.template_type !== 'image')) {
+      throw new Error('文字模板不能出图（本地拦截，对应接口错误 400）。请改用 museav article --template 或调用 /api/article')
+    }
+  }
+
   // 可选：先上传垫图（图片出图 --ref 可给多张 / 视频图生视频 --image 单张）
   //
   // 顺序有语义：中台把数组按序喂给模型，提示词里写「参考图片1的排版、用图片2当背景」
@@ -224,12 +231,6 @@ export async function gen(client: StudioClient, opts: {
   }
 
   // 项目归档：--project 解析成 workspace_id（名字/ id 都行），租户身份时中台会忽略
-  if (opts.template && !opts.video) {
-    const articles = await client.templates('article')
-    if (articles.some(t => (t.id === opts.template || t.slug === opts.template) && t.template_type !== 'image')) {
-      throw new Error('文字模板请用 museav article --template，不能用于出图')
-    }
-  }
   const workspaceId = opts.project ? (await resolveWorkspace(client, opts.project)).id : undefined
 
   // ── 批量模式：走 /api/generate-batch，中台逐项消化，本端不 pacing ──
