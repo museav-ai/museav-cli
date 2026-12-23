@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.18.1 (2026-12-23)
+
+### `museav balance` 改为显示可用积分
+
+以前 `museav balance` 打印的是「余额: ¥?」：平台早已改成按积分结算，返回里不再有人民币余额字段，这一行永远是问号，看不出自己还能用多少。
+
+现在 stderr 直接显示当前账户或租户的可用积分；免计费身份显示「不扣积分」。stdout 仍是完整 JSON，脚本照旧读 `credits` 字段，用法不用改。
+
+```bash
+museav balance
+# 可用积分: <积分数>  校验时间: ...
+```
+
+### 新增 `museav credit-logs`：查个人积分流水
+
+以前想知道积分花在哪、什么时候到账，只能去网页上翻。现在个人账户登录后可以在终端查，stdout 是 JSON 数组：
+
+```bash
+museav credit-logs --limit 30                 # 最近 30 条，每页最多 100
+museav credit-logs --limit 30 --before <id>   # 翻页：传上一页最后一条的 id
+```
+
+### 同版带上的其他改动
+
+`museav article` 可以用文字模板生成文案，并在出图前拦下误用的模板；视频模板支持用完整配置文件创建，比例字段与平台对齐；依赖里的 sharp、onnxruntime-node 按安全审计升级。
+
 ## 3.18.0 (2026-12-11)
 
 ### `museav login --email`：邮箱验证码登录，不用开浏览器
