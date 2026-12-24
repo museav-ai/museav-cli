@@ -108,7 +108,7 @@ jobs:
             exit 0
           fi
           VERSION=$(node -p "require('./package.json').version")
-          BODY=$(awk '/^## /{if(n++) exit} {print}' CHANGELOG.md | head -15)
+          BODY=$(awk '/^## /{if(n++) exit} {print}' CHANGELOG.md)
           curl -s -X POST "https://manager.museav.top/api/cli-release" \
             -H "Authorization: Bearer $CLI_RELEASE_TOKEN" \
             -H "Content-Type: application/json" \
