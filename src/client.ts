@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 /**
  * StudioClient —— studio 中台 API 客户端
  *
@@ -650,7 +651,7 @@ export class StudioClient {
     if (opts.workspace_id) body.workspace_id = opts.workspace_id
     const r = await this.request('generate', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': randomUUID() },
       body: JSON.stringify(body),
     })
     return { jobId: r.jobId, trace_id: r.trace_id }
@@ -959,7 +960,7 @@ export class StudioClient {
     if (opts.workspace_id) body.workspace_id = opts.workspace_id
      const r = await this.request('videos', {
        method: 'POST',
-       headers: { 'Content-Type': 'application/json' },
+       headers: { 'Content-Type': 'application/json', 'Idempotency-Key': randomUUID() },
        body: JSON.stringify(body),
      })
      return { jobId: r.job_id || r.id, upstreamTaskId: r.id }
