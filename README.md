@@ -104,13 +104,13 @@ museav gen --skill product-on-model --input "米白色针织衫" --ref ./模特�
 做产品集成不要用它：Cloudflare Workers / Pages Functions 这类边缘运行时**起不了子进程**，
 `museav` 二进制在那种环境根本跑不起来。那种场景二选一：
 
-- 后端程序化调用 → 直接 `fetch('https://manager.museav.top/api/generate', { headers: { 'X-API-Key': ... } })`
+- 后端程序化调用 → 直接 `fetch('https://api.museav.top/api/generate', { headers: { 'X-API-Key': ... } })`
 - 当库用 → `import { StudioClient } from 'museav-cli'`
 
 ```ts
 import { StudioClient } from 'museav-cli'
 
-const studio = new StudioClient({ baseUrl: 'https://manager.museav.top', apiKey: process.env.MUSEAV_API_KEY! })
+const studio = new StudioClient({ baseUrl: 'https://api.museav.top', apiKey: process.env.MUSEAV_API_KEY! })
 const job = await studio.generateAndWait({ prompt: 'a cat on the moon', ratio: '3:4' })
 console.log(job.cdn_url)
 ```
@@ -174,4 +174,4 @@ CI 接管发布，本机不要 `npm publish`：推 `v*` tag 到 GitHub 触发
 
 ---
 
-<p align="center"><sub>底层中台 <a href="https://www.museav.top">MUSE AV</a> · API <a href="https://manager.museav.top">manager.museav.top</a> · 文档 <a href="https://docs.museav.top">docs.museav.top</a></sub></p>
+<p align="center"><sub>底层中台 <a href="https://www.museav.top">MUSE AV</a> · API <a href="https://api.museav.top">api.museav.top</a> · 文档 <a href="https://docs.museav.top">docs.museav.top</a></sub></p>

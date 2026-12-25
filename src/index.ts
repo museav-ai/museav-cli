@@ -651,7 +651,7 @@ program
 program
   .command('config')
   .description('配置中台地址和 apiKey（存到 ~/.museav.json）')
-  .option('--baseUrl <url>', '中台地址，默认 https://manager.museav.top')
+  .option('--baseUrl <url>', '中台地址，默认 https://api.museav.top')
   .option('--apiKey <key>', 'apiKey（sk-studio-xxx）')
   .option('--tenantBaseUrl <url>', '租户自己后台的域名，供 products/assets 命令用；已知租户（hym/mzmeso）不配也能跑')
   .option('--minimaxApiKey <key>', 'MiniMax API Key（`museav speak` 直连上游时需要）')
@@ -694,7 +694,7 @@ program
 program
   .command('login')
   .description('登录。默认设备授权（终端显示验证码，浏览器授权后自动完成）；--email 走邮箱验证码，不用开浏览器')
-  .option('--baseUrl <url>', '中台地址，默认 https://manager.museav.top')
+  .option('--baseUrl <url>', '中台地址，默认 https://api.museav.top')
   .option('--email <email>', '用邮箱验证码登录（主邮箱、辅助邮箱都行）；不带 --code 时先发验证码')
   .option('--code <code>', '配合 --email：填邮箱里收到的验证码，直接完成登录')
   .action(async (opts) => {
@@ -711,7 +711,7 @@ program
 program
   .command('bind-feishu')
   .description('绑定飞书（设备授权：终端显示验证码，浏览器授权后完成绑定；一个飞书可绑多个平台账户）')
-  .option('--baseUrl <url>', '中台地址，默认 https://manager.museav.top')
+  .option('--baseUrl <url>', '中台地址，默认 https://api.museav.top')
   .action(async (opts) => {
     try {
       await bindFeishu(opts)

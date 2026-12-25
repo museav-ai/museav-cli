@@ -98,13 +98,13 @@ Skills marked "needs a reference image" require `--ref`; local files are uploade
 Don't build a product on it: edge runtimes like Cloudflare Workers / Pages Functions **cannot spawn subprocesses**,
 so the `museav` binary simply won't run there. Two alternatives:
 
-- Programmatic backend calls → `fetch('https://manager.museav.top/api/generate', { headers: { 'X-API-Key': ... } })`
+- Programmatic backend calls → `fetch('https://api.museav.top/api/generate', { headers: { 'X-API-Key': ... } })`
 - Use it as a library → `import { StudioClient } from 'museav-cli'`
 
 ```ts
 import { StudioClient } from 'museav-cli'
 
-const studio = new StudioClient({ baseUrl: 'https://manager.museav.top', apiKey: process.env.MUSEAV_API_KEY! })
+const studio = new StudioClient({ baseUrl: 'https://api.museav.top', apiKey: process.env.MUSEAV_API_KEY! })
 const job = await studio.generateAndWait({ prompt: 'a cat on the moon', ratio: '3:4' })
 console.log(job.cdn_url)
 ```
@@ -164,4 +164,4 @@ These four must match: `CHANGELOG` top version == `package.json` `version` == `g
 
 ---
 
-<p align="center"><sub>Platform <a href="https://www.museav.top">MUSE AV</a> · API <a href="https://manager.museav.top">manager.museav.top</a> · Docs <a href="https://docs.museav.top">docs.museav.top</a></sub></p>
+<p align="center"><sub>Platform <a href="https://www.museav.top">MUSE AV</a> · API <a href="https://api.museav.top">api.museav.top</a> · Docs <a href="https://docs.museav.top">docs.museav.top</a></sub></p>

@@ -109,7 +109,7 @@ jobs:
           fi
           VERSION=$(node -p "require('./package.json').version")
           BODY=$(awk '/^## /{if(n++) exit} {print}' CHANGELOG.md)
-          curl -s -X POST "https://manager.museav.top/api/cli-release" \
+          curl -s -X POST "https://api.museav.top/api/cli-release" \
             -H "Authorization: Bearer $CLI_RELEASE_TOKEN" \
             -H "Content-Type: application/json" \
             -d "$(jq -n --arg p museav-cli --arg v "$VERSION" --arg c "$BODY" '{package: $p, version: $v, changes: $c}')" \

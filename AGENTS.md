@@ -23,7 +23,7 @@ This CLI is designed to be used directly by coding agents (Claude Code, Codex, e
 > 所以它必须带**出站护栏**，见 `src/skillhub-guard.ts`：
 > 平台公共模板的正文不得随 Skill 外发，引用 slug 则放行。改这个命令时别把护栏摘掉。
 
-A command-line client for the "studio" image-generation platform (`https://manager.museav.top`). It generates images from a prompt, reverse-engineers a prompt from an existing image, and lists your own generation history. All output is designed for machine consumption: **stdout carries only the final result** (a URL, a prompt string, or JSON); progress and human-readable info goes to stderr.
+A command-line client for the "studio" image-generation platform (`https://api.museav.top`). It generates images from a prompt, reverse-engineers a prompt from an existing image, and lists your own generation history. All output is designed for machine consumption: **stdout carries only the final result** (a URL, a prompt string, or JSON); progress and human-readable info goes to stderr.
 
 ## Scope: this tool makes *assets*, not finished videos
 
@@ -211,7 +211,7 @@ Use `museav shop` for the current person's own shop. **Requires existing persona
 ```ts
 import { StudioClient } from 'museav-cli'
 
-const studio = new StudioClient({ baseUrl: 'https://manager.museav.top', apiKey: process.env.STUDIO_API_KEY! })
+const studio = new StudioClient({ baseUrl: 'https://api.museav.top', apiKey: process.env.STUDIO_API_KEY! })
 const job = await studio.generateAndWait({ prompt: 'a cat on the moon', ratio: '3:4' })
 console.log(job.cdn_url)
 ```

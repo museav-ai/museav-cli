@@ -27,8 +27,10 @@ const LEGACY_CONFIG_PATHS = [
   join(homedir(), '.studio-cli.json'),
   join(homedir(), '.studio-image.json'),
 ]
-/** 旧域名 webkubor.online 已弃用，API 统一走 manager.museav.top。 */
-export const DEFAULT_BASE_URL = 'https://manager.museav.top'
+/** 旧域名 webkubor.online 已弃用，API 统一走 api.museav.top。 */
+export const DEFAULT_BASE_URL = 'https://api.museav.top'
+/** 3.18.1 及以前的默认地址，login 时写进了用户的配置文件；与新地址是同一个后台。 */
+const OLD_DEFAULT_BASE_URL = 'https://manager.museav.top'
 
 export interface StudioConfig {
   baseUrl: string
@@ -63,7 +65,10 @@ function readFileConfig(): Partial<StudioConfig> {
   for (const path of [CONFIG_PATH, ...LEGACY_CONFIG_PATHS]) {
     try {
       if (!existsSync(path)) continue
-      return JSON.parse(readFileSync(path, 'utf-8'))
+      const config = JSON.parse(readFileSync(path, 'utf-8'))
+      // 只换旧的默认地址，用户自己填的其他地址原样保留
+      if (String(config.baseUrl || '').replace(/\/+$/, '') === OLD_DEFAULT_BASE_URL) config.baseUrl = DEFAULT_BASE_URL
+      return config
     } catch {
       // 坏掉的那份跳过，继续试下一个
     }
