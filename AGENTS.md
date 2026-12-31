@@ -46,6 +46,7 @@ layouts are HTML/CSS templates, it does voiceover, and **shot length follows the
 ## Auth: pick one identity, not both
 
 - **You're acting as an individual user** (a person's own account): `museav login` — opens a device-authorization flow (prints a code + URL, polls until the user approves in a browser). Token cached in `~/.museav.json`, valid 7 days.
+- **You're an agent working for a person and need your own key**: `museav login --agent <your-name>` — opens an approval page; the person clicks once and the key is saved to `~/.museav.json`. It does not expire and usage is tracked under your name. Add `--print-key` to write the key to stdout instead (for a secret store). Re-running with the same name revokes that name's previous key.
 - **You're acting as a tenant/service** (no human in the loop, e.g. CI, a backend job): set `STUDIO_API_KEY=sk-studio-xxx` as an environment variable, or run `museav config --apiKey sk-studio-xxx`.
 
 Don't try both — whichever credential is present is what gets used (env var `STUDIO_API_KEY` always wins over the config file). If neither is configured, every command exits 1 with a message telling you which one to set up; that error is your signal to either run `login` interactively (if a human is present to approve it) or ask for an apiKey (if not).

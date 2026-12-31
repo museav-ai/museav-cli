@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.19.0 (2026-12-31)
+
+### 新增 `museav login --agent <名字>`：给每个 Agent 单独一把 Key
+
+以前想让几个 Agent 分开算用量，得去网页上逐个新建再把 Key 粘过去。现在 Agent 自己发起，会打开一个授权页，你登录后点一次同意，Key 直接存到它的 `~/.museav.json`：
+
+```bash
+museav login --agent vex               # 服务器上没有浏览器时，把终端里的链接拿到自己电脑上打开
+museav login --agent vex --print-key   # 只输出 Key，方便存进密钥库
+```
+
+Key 长期有效，用量在「账户 → 开发者 → 我的 Agent」里按名字分开看。用同一个名字再申请一次，这个名字的旧 Key 会立即失效。
+
 ## 3.18.2 (2026-12-25)
 
 ### 接口地址换成 `api.museav.top`

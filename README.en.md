@@ -42,6 +42,7 @@ Generated with one `museav gen` command — **no English prompt written by hand*
 npm install -g museav-cli
 museav login                                          # approve in the browser
 # no browser / agent login: museav login --email you@example.com, then enter the code
+# a dedicated long-lived key per agent: museav login --agent vex, approve once, usage tracked separately
 museav gen --skill ecom-main --input "a cream knit sweater"   # stdout: one image URL
 ```
 
