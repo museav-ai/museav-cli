@@ -12,6 +12,7 @@ import { TenantClient } from './tenant-client.js'
 import { loadConfig, saveConfig, clearToken, DEFAULT_BASE_URL } from './config.js'
 import { login } from './commands/login.js'
 import { loginWithEmail } from './commands/login-email.js'
+import { loginAsAgent } from './commands/login-agent.js'
 import { bindFeishu } from './commands/bind-feishu.js'
 import { printWelcome } from './commands/welcome.js'
 import { gen } from './commands/gen.js'
@@ -693,12 +694,17 @@ program
 
 program
   .command('login')
-  .description('登录。默认设备授权（终端显示验证码，浏览器授权后自动完成）；--email 走邮箱验证码，不用开浏览器')
+  .description('登录。默认设备授权（终端显示验证码，浏览器授权后自动完成）；--email 走邮箱验证码，不用开浏览器；--agent 给 Agent 申请长期 Key')
   .option('--baseUrl <url>', '中台地址，默认 https://api.museav.top')
   .option('--email <email>', '用邮箱验证码登录（主邮箱、辅助邮箱都行）；不带 --code 时先发验证码')
   .option('--code <code>', '配合 --email：填邮箱里收到的验证码，直接完成登录')
+  .option('--agent <name>', '给这个 Agent 申请一把自己的 API Key：打开授权页，点一次同意就好，用量单独统计')
+  .option('--print-key', '配合 --agent：Key 只输出到 stdout，不写进 ~/.museav.json')
   .action(async (opts) => {
     try {
+      if (opts.agent && opts.email) throw new Error('--agent 和 --email 只能用一个')
+      if (opts.printKey && !opts.agent) throw new Error('--print-key 需要和 --agent 一起用')
+      if (opts.agent) return await loginAsAgent(opts)
       if (opts.code && !opts.email) throw new Error('--code 需要和 --email 一起用')
       if (opts.email) await loginWithEmail(opts)
       else await login(opts)
