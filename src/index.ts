@@ -214,7 +214,7 @@ program
     (v: string, acc: string[]) => [...acc, v], [] as string[])
   .option('--reference-audio <file|url>', '视频参考音频（仅 --video，最多 3 个，可重复传）。与首尾帧互斥',
     (v: string, acc: string[]) => [...acc, v], [] as string[])
-  .option('--enhance', '提交视频前先增强提示词（仅 --video，需配合 --prompt）：调中台 /api/enhance-prompt 转 MiniMax H3-Context-IR，用返回的提示词提交；增强前后字数打到 stderr')
+  .option('--enhance', '提交视频前补充提示词内容（仅 --video，需配合 --prompt）')
   .option('--project <id|名>', '归档进该工作区（museav projects 查；账户身份才生效）')
   .option('--batch <file>', '批量出图：文件每行一条（\'#\' 注释与空行跳过，\'-\' 读 stdin），走 /api/generate-batch 中台排队消化；配合 --skill/--template 时每行是业务描述，否则是完整提示词；其余选项作为公共参数')
   .action(withClient((client: StudioClient, opts: any) => gen(client, opts)))
@@ -232,7 +232,7 @@ program
 
 program
   .command('speak [text]')
-  .description('文字转语音：合成音频并落盘，stdout 输出音频路径。直连上游 TTS（不需要中台登录，不扣中台 credits）')
+  .description('把文字合成为语音文件')
   .option('-t, --text <text>', '要合成的文本（也可直接作为位置参数）')
   .option('-f, --file <path>', '从文件读文本（"-" 读 stdin）')
   .option('-v, --voice <id>', '音色 ID（如 male-qn-qingse）。必填')
@@ -272,7 +272,7 @@ program
 
 program
   .command('upscale <file>')
-  .description('本地超分放大（Real-ESRGAN + Vulkan GPU，免登录）：默认 4x 输出 PNG。首次使用自动下载引擎与模型（~65MB，缓存 ~/.museav-bin 与 ~/.museav-models）')
+  .description('本地放大图片（免登录），默认放大 4 倍并保存为 PNG')
   .option('--out <path>', '输出路径（默认 <名>-<N>x.png）')
   .option('--scale <n>', '放大倍数 2 / 3 / 4，默认 4')
   .option('--model <name>', 'realesrgan-x4plus（通用照片，默认）/ realesrgan-x4plus-anime（插画动漫）')
@@ -281,7 +281,7 @@ program
 
 program
   .command('remove-watermark <file>')
-  .description('本地去水印（免登录）：纯像素启发式自动定位水印 → LaMa 掩码修复，零模型依赖。首次使用自动下载修复模型（~200MB）；复杂画面用 --mask 手工指定（白=去除区）')
+  .description('本地去除图片水印（免登录）；复杂画面可用 --mask 指定要处理的区域')
   .option('--out <path>', '输出路径（默认 <名>-clean.png）')
   .option('--mask <file>', '手工掩码图（白色=要去除的区域），跳过自动定位')
   .option('--overwrite', '允许覆盖已存在的输出文件')
@@ -408,7 +408,7 @@ subjectsCmd
 
 program
   .command('reverse <input>')
-  .description('读图：反推 SCULPT prompt，stdout 输出英文 prompt。默认走中台 API（需登录）；--local 委托本地 vlm（mlx-vlm-kit，需另装）。只读图；要做成模板用 image-to-template')
+  .description('根据图片整理出画面描述；可用 --local 在本机处理')
   .option('--api', '强制走中台 API（默认路径）')
   .option('--local', '改用本地 vlm 读图（pipx install git+https://github.com/webkubor/mlx-vlm-kit.git；不可用时回落 API）')
   .action(withLazyClient((getClient: () => StudioClient, input: string, opts: any) => reverse(getClient, input, opts)))
@@ -642,7 +642,7 @@ program
 
 program
   .command('whoami')
-  .description('查当前登录账户 + 租户归属（仅个人 login 可用，apiKey 调用会报错）')
+  .description('查看当前登录身份和账户信息')
   .option('--json', '输出完整 JSON，适合脚本读取')
   .action(withClient((client: StudioClient, opts: { json?: boolean }) => whoami(client, opts)))
 
@@ -745,17 +745,17 @@ program
   .action(asyncRun(() => startMcpServer(pkg.version)))
 
 const helpGroups: Array<[string, string[]]> = [
-  ['出图', ['gen', 'models', 'skills', 'templates', 'video-templates', 'image-to-template', 'reverse', 'article']],
+  ['出图', ['gen', 'enhance', 'models', 'skills', 'templates', 'video-templates', 'image-to-template', 'reverse', 'article']],
   ['管理', ['jobs', 'projects', 'subjects', 'stickers', 'poster-templates', 'upload', 'shop', 'products', 'assets', 'feedback']],
-  ['本地工具', ['compress', 'remove-bg', 'upscale', 'remove-watermark', 'enhance']],
-  ['账号', ['login', 'logout', 'config', 'whoami', 'balance', 'credit-logs', 'bind-feishu', 'mcp', 'skillhub']],
+  ['本地工具', ['compress', 'remove-bg', 'upscale', 'remove-watermark']],
+  ['账号', ['login', 'logout', 'config', 'whoami', 'balance', 'credit-logs', 'bind-feishu', 'mcp', 'skillhub', 'speak']],
 ]
 program.command('* <command>', { hidden: true }).action((name: string) => {
   const names = program.commands.filter((command) => command.name() !== '*').map((command) => command.name())
   const nearest = names
     .map((candidate) => ({ candidate, distance: editDistance(name, candidate) }))
     .sort((a, b) => a.distance - b.distance)[0]
-  process.stderr.write(`未知命令「${name}」${nearest && nearest.distance <= 3 ? `，你是不是想用 ${nearest.candidate}？` : ''} 运行 museav --help 查看可用命令。\n`)
+  process.stderr.write(`未知命令「${name}」${nearest && nearest.distance <= 2 ? `，你是不是想用 ${nearest.candidate}？` : ''} 运行 museav --help 查看可用命令。\n`)
   process.exitCode = 1
 })
 function editDistance(left: string, right: string): number {
