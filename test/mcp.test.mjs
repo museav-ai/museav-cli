@@ -57,7 +57,9 @@ test('museav mcp lists tools and relays CLI calls without shell interpolation', 
       return
     }
     response.writeHead(200, { 'content-type': 'application/json' })
-    response.end(JSON.stringify([{ label: 'MCP Smoke Model', value: 'mcp-smoke-model' }]))
+    response.end(JSON.stringify(url.searchParams.get('media_type') === 'video'
+      ? [{ label: 'Seedance', value: 'seedance' }]
+      : [{ label: 'MCP Smoke Model', value: 'mcp-smoke-model' }]))
   })
   await new Promise((resolveListen, reject) => {
     mockApi.once('error', reject)

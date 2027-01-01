@@ -58,7 +58,7 @@ function maybeWelcome(): void {
     const CONFIG_PATH = process.env.HOME + '/.museav.json'
     let cfg: Record<string, unknown> = {}
     try { cfg = JSON.parse(readFileSync(CONFIG_PATH, 'utf-8')) } catch { /* 首次运行还没有配置 */ }
-    if (cfg.welcome_seen) return
+    if (cfg.welcome_seen || (!cfg.token && !cfg.apiKey)) return
     process.stderr.write(
       `\n🎨 感谢使用 museav v${file.version}（MUSE AV 出图中台）\n` +
       `   有需求 / 反馈 / 合作？小红书关注「山鬼映画」找我：东方电影美学 · 把不存在的武侠电影做成江湖\n` +
@@ -79,6 +79,8 @@ const program = new Command()
 program
   .name('museav')
   .description('MUSE AV 出图中台 CLI —— login 登录后即可命令行出图、出视频、读图逆向、图生模板')
+  .showSuggestionAfterError()
+  .showHelpAfterError('\n运行 museav --help 查看可用命令。')
   .version(pkg.version)
   // templates 有子命令 create，且父子都用了 --category（一个是列表过滤，一个是新建模板的分类）。
   // commander 默认不区分参数出现在父命令还是子命令段，会把 --category 的值吞给父命令、
@@ -177,13 +179,13 @@ program
   .command('gen')
   .description('出图 / 出视频（提交 + 自动轮询，成功输出 URL）')
   .option('-p, --prompt <text>', '完整出图提示词（与 --skill / --template 三选一）')
-  .option('-s, --skill <slug>', '用中台技能出图，提示词在服务端展开（与 --prompt / --template 三选一）；清单见 museav skills')
-  .option('-i, --input <text>', '配合 --skill 的一句业务描述，如「米白色针织衫」；不给则按技能规范自由发挥')
+  .option('-s, --skill <slug>', '用行业模板出图（命令行里叫 skill），提示词自动展开；清单见 museav skills')
+  .option('-i, --input <text>', '配合 --skill 写一句商品或场景描述，如「米白色针织衫」')
   .option('-t, --template <id>', '用图片模板出图，提示词在服务端展开（与 --prompt / --skill 三选一）；清单见 museav templates')
   .option('--fields <json>', '配合 --template 的占位符取值，JSON 对象，如 \'{"artist":"王嘉尔"}\'；模板没有占位符则不用传')
   // 不设默认值：--skill / --template 场景下要让技能/模板自己的比例生效，
   // CLI 强填默认值会把它们覆盖掉（服务端在纯 --prompt 场景已有 3:4 兜底，这里不用重复兜底）
-  .option('-r, --ratio <ratio>', '宽高比: 3:4 / 9:16 / 1:1 / 4:3 / 16:9（不指定则用技能/模板自己的比例，纯 prompt 模式兜底 3:4）')
+  .option('-r, --ratio <ratio>', '宽高比: 3:4 / 9:16 / 1:1 / 4:3 / 16:9（不指定则用模板自己的比例，纯 prompt 模式兜底 3:4）')
   // 不给具体模型名的例子：视频档次的合法取值来自上游渠道，属供应商身份，
   // 不该印在 help 里（也不该硬编码——上游换档次时这里会变成一堆没人认得的字符串）。
   // 要查就跑 `museav models`（出图）/ `museav models --video`（视频档次）。
@@ -219,7 +221,7 @@ program
 
 program
   .command('enhance')
-  .description('提示词增强（中台转 MiniMax H3-Context-IR）：把粗糙想法补成结构化视频提示词。只返回提示词、不生成视频，所以不占生成额度')
+  .description('把简短想法补成结构化视频提示词，不会提交生成任务')
   .option('-p, --prompt <text>', '粗糙想法 / 原始提示词（必填，最长 7000 字符）')
   // 可重复，与 gen 的素材参数同规矩：直链直接用，本地文件自动上传
   .option('--image <file|url>', '参考图，最多 9 张，可重复传（本地文件自动上传，http(s) 直链直接用）',
@@ -262,7 +264,7 @@ program
 
 program
   .command('remove-bg <file>')
-  .description('本地抠图去背景（BiRefNet/ISNet/U2Net + onnxruntime，免登录）：输出带 alpha 的 PNG。首次使用自动下载模型（缓存 ~/.museav-models）')
+  .description('本地抠图去背景，输出透明 PNG（免登录；首次使用会下载模型）')
   .option('--out <path>', '输出路径（默认 <名>-nobg.png）')
   .option('--model <name>', 'birefnet（默认，细节最好，~214MB）/ isnet / u2net')
   .option('--overwrite', '允许覆盖已存在的输出文件')
@@ -439,7 +441,7 @@ program
 
 program
   .command('skills')
-  .description('查可用技能：自己的私有技能 + 所属租户专属模板 + 公共技能库')
+  .description('查可用模板（命令行里叫 skill）')
   .option('--genre <name>', '按分类过滤，如 电商 / 人像写真')
   .action(withClient((client: StudioClient, opts: any) => skills(client, opts)))
 
@@ -620,6 +622,7 @@ program
 program
   .command('balance')
   .description('查询当前账户或租户的可用积分')
+  .option('--json', '输出完整 JSON，适合脚本读取')
   .action(withClient(balance))
 
 program
@@ -640,7 +643,8 @@ program
 program
   .command('whoami')
   .description('查当前登录账户 + 租户归属（仅个人 login 可用，apiKey 调用会报错）')
-  .action(withClient((client: StudioClient) => whoami(client)))
+  .option('--json', '输出完整 JSON，适合脚本读取')
+  .action(withClient((client: StudioClient, opts: { json?: boolean }) => whoami(client, opts)))
 
 program
   .command('feedback [content]')
@@ -739,5 +743,45 @@ program
   .command('mcp')
   .description('启动本地 MCP Server，供 WorkBuddy 等 MCP 客户端调用现有 CLI 能力')
   .action(asyncRun(() => startMcpServer(pkg.version)))
+
+const helpGroups: Array<[string, string[]]> = [
+  ['出图', ['gen', 'models', 'skills', 'templates', 'video-templates', 'image-to-template', 'reverse', 'article']],
+  ['管理', ['jobs', 'projects', 'subjects', 'stickers', 'poster-templates', 'upload', 'shop', 'products', 'assets', 'feedback']],
+  ['本地工具', ['compress', 'remove-bg', 'upscale', 'remove-watermark', 'enhance']],
+  ['账号', ['login', 'logout', 'config', 'whoami', 'balance', 'credit-logs', 'bind-feishu', 'mcp', 'skillhub']],
+]
+program.command('* <command>', { hidden: true }).action((name: string) => {
+  const names = program.commands.filter((command) => command.name() !== '*').map((command) => command.name())
+  const nearest = names
+    .map((candidate) => ({ candidate, distance: editDistance(name, candidate) }))
+    .sort((a, b) => a.distance - b.distance)[0]
+  process.stderr.write(`未知命令「${name}」${nearest && nearest.distance <= 3 ? `，你是不是想用 ${nearest.candidate}？` : ''} 运行 museav --help 查看可用命令。\n`)
+  process.exitCode = 1
+})
+function editDistance(left: string, right: string): number {
+  const row = Array.from({ length: right.length + 1 }, (_, index) => index)
+  for (let i = 1; i <= left.length; i++) {
+    let previous = row[0]
+    row[0] = i
+    for (let j = 1; j <= right.length; j++) {
+      const saved = row[j]
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + (left[i - 1] === right[j - 1] ? 0 : 1))
+      previous = saved
+    }
+  }
+  return row[right.length]
+}
+program.configureHelp({
+  visibleCommands: (command) => command === program
+    ? []
+    : command.commands.filter((candidate) => !['slideshow', 'slideshow-layouts'].includes(candidate.name())),
+})
+program.addHelpText('after', () => helpGroups.map(([title, names]) => {
+  const lines = names.flatMap((name) => {
+    const command = program.commands.find((candidate) => candidate.name() === name)
+    return command ? [`  ${name.padEnd(18)} ${command.description()}`] : []
+  })
+  return `\n${title}:\n${lines.join('\n')}`
+}).join('\n') + '\n')
 
 program.parse()

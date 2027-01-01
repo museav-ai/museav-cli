@@ -117,6 +117,16 @@ export async function gen(client: StudioClient, opts: {
   referenceAudio?: string[]   // --reference-audio，可重复，≤3（文件或直链）
   enhance?: boolean           // --enhance：提交前先调 /api/enhance-prompt 增强提示词
 }): Promise<void> {
+  const allowedRatios = ['3:4', '9:16', '1:1', '4:3', '16:9']
+  if (opts.ratio && !allowedRatios.includes(opts.ratio)) {
+    throw new Error(`比例 ${opts.ratio} 不支持；可用比例：${allowedRatios.join(' / ')}`)
+  }
+  if (opts.model) {
+    const models = await client.models(opts.video ? 'video' : undefined)
+    if (!models.some((model) => model.value === opts.model)) {
+      throw new Error(`模型 ${opts.model} 不在当前可用列表里；运行 museav models${opts.video ? ' --video' : ''} 查看可用模型`)
+    }
+  }
   // prompt / skill / template 三选一。commander 不好表达互斥，在这里校验，报错要说清怎么改
   const picked = [opts.prompt, opts.skill, opts.template].filter(Boolean).length
   if (opts.batch) {
@@ -222,7 +232,13 @@ export async function gen(client: StudioClient, opts: {
         continue
       }
       process.stderr.write(`上传垫图 [图片${i + 1}] ${refPath} ...\n`)
-      const up = await client.uploadRef(refPath)
+      let up: { url: string }
+      try {
+        up = await client.uploadRef(refPath)
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new Error(`找不到垫图 ${refPath}，检查路径`)
+        throw error
+      }
       urls.push(up.url)
       process.stderr.write(`  图片${i + 1} 就绪: ${up.url}\n`)
     }

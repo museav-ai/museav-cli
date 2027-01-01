@@ -29,16 +29,17 @@ export async function login(opts: { baseUrl?: string }): Promise<void> {
 
   // 2. 展示验证码和链接，等用户去浏览器授权
   process.stderr.write('\n')
-  process.stderr.write('┌──────────────────────────────────────────────────┐\n')
-  process.stderr.write('│                                                  │\n')
-  process.stderr.write(`│   验证码:  ${start.user_code.padEnd(34)}        │\n`)
-  process.stderr.write('│                                                  │\n')
-  process.stderr.write('│   请在浏览器打开以下地址，登录并批准授权：        │\n')
-  process.stderr.write('│                                                  │\n')
-  process.stderr.write('│   ' + start.verification_uri + '\n')
-  process.stderr.write('│                                                  │\n')
-  process.stderr.write('└──────────────────────────────────────────────────┘\n')
-  process.stderr.write('\n等待授权完成...（可随时 Ctrl+C 取消）\n')
+  const loginLines = [
+    '设备授权登录',
+    `验证码：${start.user_code}`,
+    '浏览器打开下面的链接；验证码已带在链接里：',
+    start.verification_uri,
+  ]
+  const width = Math.max(...loginLines.map(displayWidth))
+  process.stderr.write(`┌${'─'.repeat(width + 2)}┐\n`)
+  for (const line of loginLines) process.stderr.write(`│ ${line}${' '.repeat(width - displayWidth(line))} │\n`)
+  process.stderr.write(`└${'─'.repeat(width + 2)}┘\n`)
+  process.stderr.write('\n等待授权完成（Ctrl+C 可取消）…\n')
 
   // 3. 轮询直到拿到 token
   const interval = (start.interval || 3) * 1000
@@ -55,12 +56,14 @@ export async function login(opts: { baseUrl?: string }): Promise<void> {
     const poll = await pollResp.json() as { status: string; token?: string; error?: string }
 
     if (poll.status === 'approved' && poll.token) {
+      process.stderr.write('\r\u001b[2K')
       saveConfig({ baseUrl, token: poll.token })
       process.stderr.write('\n✅ 登录成功！token 已保存到 ~/.museav.json\n')
       await printWelcome(baseUrl, { token: poll.token })
       return
     }
     if (poll.status === 'expired') {
+      process.stderr.write('\r\u001b[2K')
       throw new Error('授权已过期，请重新运行 museav login')
     }
     // 服务端目前只有 pending → approved 或过期两条路，没有"拒绝"这个动作
@@ -70,9 +73,14 @@ export async function login(opts: { baseUrl?: string }): Promise<void> {
       throw new Error(`授权失败: ${poll.error || poll.status || '未知错误'}`)
     }
     // pending：继续等
-    process.stderr.write('.')
+    process.stderr.write(`\r等待授权完成… 已等 ${Math.round((i + 1) * interval / 1000)} 秒`)
   }
+  process.stderr.write('\r\u001b[2K')
   throw new Error('等待授权超时，请重新运行 museav login')
+}
+
+function displayWidth(value: string): number {
+  return [...value].reduce((width, char) => width + (char.charCodeAt(0) > 255 ? 2 : 1), 0)
 }
 
 function sleep(ms: number): Promise<void> {
