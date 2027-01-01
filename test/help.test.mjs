@@ -36,6 +36,25 @@ test('every visible registered command appears in a help group', () => {
   assert.equal(grouped.length, new Set(grouped).size)
 })
 
+test('detailed command help keeps important usage limits', () => {
+  const checks = [
+    [['jobs', '--help'], [/个人登录只看自己的任务/, /最近 50 条/, /本机筛选/]],
+    [['projects', '--help'], [/最多创建 5 个工作区/]],
+    [['projects', 'create', '--help'], [/最多创建 5 个工作区/]],
+    [['projects', 'assets', '--help'], [/不压缩/, /个人素材库/]],
+    [['projects', 'assets', 'add', '--help'], [/图片、音频和视频/, /原样保存/, /个人素材库/]],
+    [['products', '--help'], [/仅租户 API Key 可用/, /开通产品目录接口/]],
+    [['assets', '--help'], [/仅租户 API Key 可用/, /开通素材库接口/]],
+    [['image-to-template', '--help'], [/本地图片或图片 URL/, /原图会作为模板参考图/, /只返回草稿/]],
+  ]
+
+  for (const [args, patterns] of checks) {
+    const result = run(...args)
+    assert.equal(result.status, 0, `${args.join(' ')} should succeed`)
+    for (const pattern of patterns) assert.match(result.stdout, pattern, `${args.join(' ')} should include ${pattern}`)
+  }
+})
+
 test('unknown command points to help and suggests the closest command', () => {
   const result = run('balnce')
   assert.equal(result.status, 1)

@@ -306,18 +306,21 @@ for (const [name, args] of [['slideshow', ' [图片或目录...]'], ['slideshow-
 // 工作区（项目）与项目素材库：平台 → 账户 → 工作区三层归属，素材挂工作区
 const projectsCmd = program
   .command('projects')
-  .description('工作区（项目）管理：一个账户多个工作区，每个工作区有自己的素材库（人像库/产品库各管各的业务）')
+  .description('管理工作区')
+  .addHelpText('after', '\n每个账户最多创建 5 个工作区；每个工作区有独立素材库。')
   .action(withClient((client: StudioClient) => projects(client)))
 
 projectsCmd
   .command('create')
-  .description('新建工作区（每账户最多 5 个）')
+  .description('新建工作区')
+  .addHelpText('after', '\n每个账户最多创建 5 个工作区。')
   .requiredOption('--name <name>', '工作区名称（最多 20 字）')
   .action(withClient((client: StudioClient, opts: any) => createProject(client, opts)))
 
 const assetsCmd = projectsCmd
   .command('assets')
-  .description('素材库：列出 / 上传 / 删除素材（垫图母版，不压缩）。不传 --project = 个人素材库')
+  .description('管理工作区素材')
+  .addHelpText('after', '\n素材按原文件保存，不压缩；省略 --project 时使用个人素材库。')
 
 assetsCmd
   .description('列素材库（默认个人素材库，--project 选项目）')
@@ -326,7 +329,8 @@ assetsCmd
 
 assetsCmd
   .command('add <file>')
-  .description('上传素材进素材库（图片/音频/视频，按字节判型；母版不压缩；不传 --project = 个人素材库）')
+  .description('上传文件到素材库')
+  .addHelpText('after', '\n支持图片、音频和视频；文件按原样保存。省略 --project 时使用个人素材库。')
   .option('--project <id|名>', '工作区 id 或名称；省略 = 个人素材库')
   .option('--name <name>', '素材名，如「白T正面」')
   .option('--tag <tag>', '标签，可重复（产品 / 人像 / 场景…）', (v: string, acc: string[]) => [...acc, v], [] as string[])
@@ -391,7 +395,8 @@ program
 
 program
   .command('image-to-template <input>')
-  .description('图生模板：上传图或图片 URL → 读图 + 文字层逆向 + 变量化 → 建成可复用的图片模板（原图自动焊成参考图）')
+  .description('把图片做成可复用模板')
+  .addHelpText('after', '\n输入本地图片或图片 URL；原图会作为模板参考图。默认创建模板，--no-create 只返回草稿。')
   .option('--no-create', '只看模板草稿，不真的建模板（同步返回，不消耗模板库）')
   .option('--name <zh_name>', '模板中文名，不给则由中台生成')
   .option('--slug <slug>', '模板 slug（全局唯一，撞了直接报错不覆盖），不给则由中台生成')
@@ -585,14 +590,16 @@ posterTemplatesCmd
 
 program
   .command('products')
-  .description('查所属租户自己的产品目录（数据在租户自己的后台，不在 Studio 中台；只支持已开通该接口的租户，仅租户 apiKey 身份可用）')
+  .description('查询租户产品目录')
+  .addHelpText('after', '\n仅租户 API Key 可用；该租户业务系统须已开通产品目录接口。')
   .action(withTenantClient((client: TenantClient) => products(client)))
 
 registerShop(program, withClient, withPublicClient)
 
 program
   .command('assets')
-  .description('查所属租户自己的素材/资产库（数据在租户自己的后台，不在 Studio 中台；只支持已开通该接口的租户，仅租户 apiKey 身份可用）')
+  .description('查询租户素材库')
+  .addHelpText('after', '\n仅租户 API Key 可用；该租户业务系统须已开通素材库接口。')
   .action(withTenantClient((client: TenantClient) => assets(client)))
 
 program
@@ -610,7 +617,8 @@ program
 
 program
   .command('jobs')
-  .description('查自己名下的出图工作流（个人 login 看自己的；租户 apiKey 看业务下全部）——服务端固定返回最近 50 条，limit/status/project 是本地过滤')
+  .description('查看最近生成任务')
+  .addHelpText('after', '\n个人登录只看自己的任务；租户 API Key 查看该业务下的任务。服务端固定返回最近 50 条，--limit、--status 和 --project 在本机筛选。')
   .option('--limit <n>', '最多显示几条（在最近 50 条以内截取），默认 20', '20')
   .option('--status <status>', '按状态过滤: pending / processing / done / failed（本地过滤，不是服务端查询）')
   .option('--project <id|名>', '只看归档进该工作区的任务（本地过滤）')
