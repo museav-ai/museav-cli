@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { createProgram, helpGroups, visibleCommandNames } from '../dist/program.js'
 
 const run = (...args) => spawnSync(process.execPath, ['dist/index.js', ...args], {
   encoding: 'utf8',
@@ -19,13 +20,17 @@ test('root help groups commands and hides retired slideshow commands', () => {
   assert.doesNotMatch(result.stdout, /Real-ESRGAN|Vulkan GPU|SCULPT prompt|LaMa 掩码/)
 })
 
-test('every visible registered command appears in a help group', () => {
-  const result = spawnSync(process.execPath, ['dist/index.js'], {
-    encoding: 'utf8', env: { ...process.env, MUSEAV_TEST_HELP_COVERAGE: '1', MUSEAV_NO_WELCOME: '1' },
-  })
+test('version remains available through the command entry', () => {
+  const result = run('--version')
   assert.equal(result.status, 0)
-  const { registered, grouped } = JSON.parse(result.stdout)
-  assert.deepEqual(registered.filter((name) => !grouped.includes(name)), [])
+  assert.equal(result.stdout.trim(), '3.19.0')
+})
+
+test('every visible registered command appears in a help group', () => {
+  const registered = visibleCommandNames(createProgram())
+  const grouped = helpGroups.flatMap(([, names]) => names)
+  assert.deepEqual([...new Set(grouped)].sort(), [...registered].sort())
+  assert.equal(grouped.length, new Set(grouped).size)
 })
 
 test('unknown command points to help and suggests the closest command', () => {
