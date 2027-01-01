@@ -745,10 +745,10 @@ program
   .action(asyncRun(() => startMcpServer(pkg.version)))
 
 const helpGroups: Array<[string, string[]]> = [
-  ['出图', ['gen', 'enhance', 'models', 'skills', 'templates', 'video-templates', 'image-to-template', 'reverse', 'article']],
+  ['出图和生成', ['gen', 'enhance', 'models', 'skills', 'templates', 'video-templates', 'image-to-template', 'reverse', 'article', 'speak']],
   ['管理', ['jobs', 'projects', 'subjects', 'stickers', 'poster-templates', 'upload', 'shop', 'products', 'assets', 'feedback']],
   ['本地工具', ['compress', 'remove-bg', 'upscale', 'remove-watermark']],
-  ['账号', ['login', 'logout', 'config', 'whoami', 'balance', 'credit-logs', 'bind-feishu', 'mcp', 'skillhub', 'speak']],
+  ['账号', ['login', 'logout', 'config', 'whoami', 'balance', 'credit-logs', 'bind-feishu', 'mcp', 'skillhub']],
 ]
 program.command('* <command>', { hidden: true }).action((name: string) => {
   const names = program.commands.filter((command) => command.name() !== '*').map((command) => command.name())
@@ -783,5 +783,13 @@ program.addHelpText('after', () => helpGroups.map(([title, names]) => {
   })
   return `\n${title}:\n${lines.join('\n')}`
 }).join('\n') + '\n')
+
+if (process.env.MUSEAV_TEST_HELP_COVERAGE === '1') {
+  const grouped = new Set(helpGroups.flatMap(([, names]) => names))
+  const hidden = new Set(['*', 'slideshow', 'slideshow-layouts'])
+  const registered = program.commands.filter((command) => !hidden.has(command.name())).map((command) => command.name())
+  console.log(JSON.stringify({ registered, grouped: [...grouped] }))
+  process.exit(0)
+}
 
 program.parse()
