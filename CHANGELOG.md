@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### 终端输出更容易读
+
+以前 `museav whoami` 和 `museav balance` 会把完整 JSON 直接打在终端里。现在交互终端显示账号和积分摘要；脚本管道仍收到原 JSON，也可以加 `--json` 明确要求 JSON。
+
+### 错误提示和帮助分组
+
+比例先在本地校验，模型不在当前列表时提示运行 `museav models`。登录等待改成单行状态，首次未登录不再弹欢迎广告；根帮助按出图、管理、本地工具、账号分组。
+
 ## 3.19.0 (2026-12-31)
 
 ### 新增 `museav login --agent <名字>`：给每个 Agent 单独一把 Key

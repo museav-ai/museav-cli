@@ -30,7 +30,7 @@ Generated with one `museav gen` command — **no English prompt written by hand*
 |---|---|---|---|---|
 | **One command from a terminal** | ✅ `museav gen "prompt"` | ⚠️ manage SDK, signing, retries | ❌ maintain selectors, breaks on redesign | ❌ open a browser |
 | **Automatic multi-model routing** | ✅ you just write the prompt | ❌ integrate each provider, fail over by hand | — | ✅ |
-| **104 curated Chinese skills** | ✅ expanded server-side, prompts never sent down | ❌ none | — | ✅ |
+| **Industry templates** | ✅ call with `--skill`; prompts expand server-side | ❌ none | — | ✅ |
 | **No secrets in your code** | ✅ one login, valid 7 days | ❌ plaintext in your script | — | ✅ browser session |
 | **Quota and billing** | ✅ tracked centrally | ❌ your own meter | — | ✅ |
 | **Background removal / upscale / de-watermark** | ✅ local, free, no quota | ❌ install more tools | — | ✅ web editor |
@@ -46,7 +46,7 @@ museav login                                          # approve in the browser
 museav gen --skill ecom-main --input "a cream knit sweater"   # stdout: one image URL
 ```
 
-No account? Sign in with Google / GitHub at [www.museav.top](https://www.museav.top) — open registration.
+Need an account? Register with an invitation link, use a Xiaohongshu claim code, or sign in through your company entry point.
 
 > Curious what it can do first? Browse the [Discover gallery](https://www.museav.top/discover) — no signup needed.
 
@@ -54,7 +54,7 @@ No account? Sign in with Google / GitHub at [www.museav.top](https://www.museav.
 
 | Form | When to use it |
 | --- | --- |
-| `--skill <name> --input "one line"` | **Recommended.** 104 tuned skills; the prompt expands server-side, you write the business description only |
+| `--skill <name> --input "one line"` | **Recommended.** Pick a tuned industry template; its prompt expands server-side. The CLI flag remains `--skill`. |
 | `--template <id> --fields '{"key":"value"}'` | Deterministic and cheapest. Placeholder substitution, no model call |
 | `--prompt "english prompt"` | You write prompts yourself |
 
@@ -63,7 +63,7 @@ museav skills --genre 电商                      # see what's in a category
 museav gen --skill product-on-model --input "a cream knit sweater" --ref ./model.jpg
 ```
 
-Skills marked "needs a reference image" require `--ref`; local files are uploaded for you.
+Templates marked "needs a reference image" require `--ref`; local files are uploaded for you.
 
 ## 🔥 What else it does
 
@@ -74,6 +74,8 @@ Skills marked "needs a reference image" require `--ref`; local files are uploade
 - **✂️ Local post-processing, free** — `remove-bg` / `upscale` / `remove-watermark` / `compress`: no login, no quota, works on Windows
 - **🏪 Sell your own work** — `museav shop` for products, wallpaper issues and claim codes
 - **🤖 Built for agents** — stdout carries only the final result (URL / JSON), progress goes to stderr
+
+`museav balance` and `museav whoami` show a short summary in an interactive terminal. When piped, they keep returning JSON; add `--json` to request JSON explicitly.
 
 ## 📚 Documentation
 

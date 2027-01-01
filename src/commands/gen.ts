@@ -37,7 +37,13 @@ export async function resolveMediaUrls(client: StudioClient, sources: string[], 
       continue
     }
     process.stderr.write(`上传${label} [${label}${i + 1}] ${src} ...\n`)
-    const up = await client.uploadRef(src)
+    let up: { url: string }
+    try {
+      up = await client.uploadRef(src)
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new Error(`找不到参考素材 ${src}，检查路径`)
+      throw error
+    }
     urls.push(up.url)
     process.stderr.write(`  ${label}${i + 1} 就绪: ${up.url}\n`)
   }
@@ -117,6 +123,16 @@ export async function gen(client: StudioClient, opts: {
   referenceAudio?: string[]   // --reference-audio，可重复，≤3（文件或直链）
   enhance?: boolean           // --enhance：提交前先调 /api/enhance-prompt 增强提示词
 }): Promise<void> {
+  const allowedRatios = ['3:4', '9:16', '1:1', '4:3', '16:9']
+  if (opts.ratio && !allowedRatios.includes(opts.ratio)) {
+    throw new Error(`比例 ${opts.ratio} 不支持；可用比例：${allowedRatios.join(' / ')}`)
+  }
+  if (opts.model && opts.model !== 'auto') {
+    const models = await client.models(opts.video ? 'video' : undefined)
+    if (!models.some((model) => model.value === opts.model)) {
+      throw new Error(`模型 ${opts.model} 不在当前可用列表里；运行 museav models${opts.video ? ' --video' : ''} 查看可用模型`)
+    }
+  }
   // prompt / skill / template 三选一。commander 不好表达互斥，在这里校验，报错要说清怎么改
   const picked = [opts.prompt, opts.skill, opts.template].filter(Boolean).length
   if (opts.batch) {
@@ -128,16 +144,16 @@ export async function gen(client: StudioClient, opts: {
     if (opts.fields) throw new Error('--batch 与 --fields 互斥：批量场景模板占位符无法逐行区分')
   }
   if (!opts.batch && picked === 0) {
-    throw new Error('需要 --prompt "完整提示词" 或 --skill <技能名>（museav skills 查）或 --template <模板id>（museav templates 查）')
+    throw new Error('需要 --prompt "完整提示词"、--skill <模板名>（museav skills 查）或 --template <模板id>（museav templates 查）')
   }
   if (picked > 1) {
-    throw new Error('--prompt / --skill / --template 只能给一个：分别对应自己写提示词、用中台技能展开、用图片模板展开')
+    throw new Error('--prompt / --skill / --template 只能给一个：分别对应自己写提示词、选模板、用图片模板展开')
   }
   if (opts.input && !opts.skill) {
     throw new Error('--input 是配合 --skill 的业务描述；只写提示词请用 --prompt')
   }
   if (opts.fields && !opts.template) {
-    throw new Error('--fields 是配合 --template 的占位符取值；用技能请用 --input')
+    throw new Error('--fields 是配合 --template 的占位符取值；用 --skill 时请用 --input')
   }
   if (opts.video && opts.skill) {
     throw new Error('--video 暂不支持配合 --skill（视频模板走 --template 或直接 --prompt）')
@@ -222,7 +238,13 @@ export async function gen(client: StudioClient, opts: {
         continue
       }
       process.stderr.write(`上传垫图 [图片${i + 1}] ${refPath} ...\n`)
-      const up = await client.uploadRef(refPath)
+      let up: { url: string }
+      try {
+        up = await client.uploadRef(refPath)
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new Error(`找不到垫图 ${refPath}，检查路径`)
+        throw error
+      }
       urls.push(up.url)
       process.stderr.write(`  图片${i + 1} 就绪: ${up.url}\n`)
     }
@@ -237,7 +259,7 @@ export async function gen(client: StudioClient, opts: {
   if (opts.batch) {
     const lines = readBatchLines(opts.batch)
     if (!lines.length) throw new Error(`批量文件里没有可用行（每行一条，# 开头的注释和空行会跳过）: ${opts.batch}`)
-    process.stderr.write(`批量出图: ${lines.length} 条${opts.skill ? ` · 技能 ${opts.skill}` : ''}${opts.template ? ` · 模板 ${opts.template}` : ''}\n`)
+    process.stderr.write(`批量出图: ${lines.length} 条${opts.skill ? ` · 模板 ${opts.skill}` : ''}${opts.template ? ` · 图片模板 ${opts.template}` : ''}\n`)
     // 每行内容按 skill/template 有无决定语义：有 → 行是 input（业务描述），
     // 没有 → 行是完整 prompt。其余选项全部作为公共 defaults 下发。
     const defaults: Record<string, unknown> = {}
@@ -365,7 +387,7 @@ export async function gen(client: StudioClient, opts: {
   // ── 图片模式（原逻辑）──
   process.stderr.write(
     opts.skill
-      ? `提交出图: 技能 ${opts.skill}${opts.input ? ` · ${opts.input.slice(0, 30)}` : '（未给描述，按技能规范自由发挥）'}\n`
+      ? `提交出图: 模板 ${opts.skill}${opts.input ? ` · ${opts.input.slice(0, 30)}` : '（未给描述，按模板设置生成）'}\n`
       : opts.template
         ? `提交出图: 模板 ${opts.template}${templateFields ? ` · ${JSON.stringify(templateFields).slice(0, 40)}` : ''}\n`
         : `提交出图: ${opts.prompt!.slice(0, 40)}...\n`,

@@ -481,6 +481,10 @@ export class StudioClient {
     try { body = JSON.parse(text) } catch { body = { raw: text } }
     if (!resp.ok) {
       const msg = body.error || body.raw || `HTTP ${resp.status}`
+      if (/invalid api key/i.test(String(msg))) throw new Error('Key 无效或已停用，重新运行 museav login')
+      if (path === 'generate' && /skill 不存在|skill not found/i.test(String(msg))) {
+        throw new Error(`${msg}；运行 museav skills 看全部模板`)
+      }
       // 422（发布门槛/配置不合规）等错误会在 error 之外附一句 hint 说清楚具体差哪几项
       // （见 templates.js checkPublishGate）；只吐 body.error 会把这句丢在响应体里没人看见，
       // 用户只会看到「模板未达到发布门槛」这种无信息量的话。

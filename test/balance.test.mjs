@@ -5,18 +5,21 @@ import { balance, creditLogs } from '../dist/commands/balance.js'
 
 const client = new StudioClient({ baseUrl: 'https://mock.invalid', token: 'test' })
 for (const [credits, unmetered, label] of [[2200, false, '2200'], [0, false, '0'], [0, true, '不扣积分'], [null, false, '暂无数据']]) {
-  test('balance 显示 ' + label + ' 并原样输出 JSON', async t => {
+  test('balance 人类输出显示 ' + label + '，JSON 模式保留完整响应', async t => {
     const reply = { credits, unmetered, identity: 'account', checked_at: '2026-12-22T00:00:00Z' }
-    let info = '', json = ''
+    let info = '', human = '', json = ''
     t.mock.method(process.stderr, 'write', v => { info += v; return true })
-    t.mock.method(console, 'log', v => { json = v })
+    t.mock.method(process.stdout, 'write', v => { human += v; return true })
     t.mock.method(globalThis, 'fetch', async url => {
       assert.equal(url, 'https://mock.invalid/api/balance')
       return Response.json(reply)
     })
-    await balance(client)
-    assert.ok(info.startsWith('可用积分: ' + label + '  '))
-    assert.doesNotMatch(info, /¥|加价率/)
+    await balance(client, { json: false })
+    assert.equal(info, '')
+    assert.match(human, new RegExp('可用积分: ' + label))
+    assert.doesNotMatch(human, /¥|加价率/)
+    await balance(client, { json: true })
+    json = human.split('\n').at(-2)
     assert.deepEqual(JSON.parse(json), reply)
   })
 }

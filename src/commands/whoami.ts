@@ -6,6 +6,7 @@
  * 个人 login（museav login）走完整 me，输出不变。
  */
 import type { StudioClient } from '../client.js'
+import { useJsonOutput, writeJson } from './output.js'
 
 /** /api/me 实际返回的形状：可能是账户身份也可能是租户身份（apiKey 模式） */
 type MeResponse =
@@ -27,20 +28,17 @@ type MeResponse =
       tenant: { id: string; name: string; nickname?: string | null; logo?: string | null }
     }
 
-export async function whoami(client: StudioClient): Promise<void> {
+export async function whoami(client: StudioClient, opts: { json?: boolean } = {}): Promise<void> {
   const me = (await client.me()) as MeResponse
+  if (useJsonOutput(opts.json)) return writeJson(me)
 
   if (me.identity === 'tenant') {
     const t = me.tenant
-    process.stderr.write(`身份: 租户 API Key\n`)
-    process.stderr.write(`租户: ${t.nickname || t.name}（${t.name}）\n`)
-    process.stderr.write(`tenant_id: ${t.id}\n`)
-    if (t.logo) process.stderr.write(`logo: ${t.logo}\n`)
+    process.stdout.write(`当前连接：${t.nickname || t.name}\n`)
   } else {
-    process.stderr.write(`账户: ${me.nickname || me.email}（${me.email}）\n`)
-    process.stderr.write(me.brand ? `业务系统: ${me.brand.name}\n` : `身份: 平台账户 API Key\n`)
-    process.stderr.write(`出图: 累计 ${me.gen_total ?? 0} 次，成功 ${me.gen_done ?? 0} 次\n`)
-    if (me.credits != null) process.stderr.write(`credits: ${me.credits}\n`)
+    process.stdout.write(`当前账号：${me.nickname || me.email}\n`)
+    if (me.brand) process.stdout.write(`所属系统：${me.brand.name}\n`)
+    if (me.gen_total != null) process.stdout.write(`出图：${me.gen_done ?? 0} / ${me.gen_total} 张完成\n`)
+    if (me.credits != null) process.stdout.write(`可用积分：${me.credits}\n`)
   }
-  console.log(JSON.stringify(me))
 }
