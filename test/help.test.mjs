@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { createProgram, helpGroups, visibleCommandNames } from '../dist/program.js'
+
+const packageVersion = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 
 const run = (...args) => spawnSync(process.execPath, ['dist/index.js', ...args], {
   encoding: 'utf8',
@@ -23,7 +26,7 @@ test('root help groups commands and hides retired slideshow commands', () => {
 test('version remains available through the command entry', () => {
   const result = run('--version')
   assert.equal(result.status, 0)
-  assert.equal(result.stdout.trim(), '3.19.0')
+  assert.equal(result.stdout.trim(), packageVersion)
 })
 
 test('every visible registered command appears in a help group', () => {
